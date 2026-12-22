@@ -1,0 +1,45 @@
+@startuml
+title CS Calculator Class Diagram
+
+class CalculatorApp {
+    +main(args: String[]): void
+}
+
+class CalculatorGUI {
+    -display: JTextField
+    -logic: CalculatorLogic
+    -resultShown: boolean
+    -errorShown: boolean
+    +CalculatorGUI()
+    +actionPerformed(event: ActionEvent): void
+    +setApplicationLookAndFeel(): void
+    -handleCommand(command: String): void
+    -appendNumber(number: String): void
+    -appendOperator(operator: String): void
+    -appendParenthesis(parenthesis: String): void
+    -calculate(): void
+    -clearAll(): void
+    -clearEntry(): void
+}
+
+class CalculatorLogic {
+    +evaluate(expression: String): String
+    -formatResult(value: double): String
+}
+
+class ExpressionParser {
+    -expression: String
+    -position: int
+    +ExpressionParser(expression: String)
+    +parse(): double
+    -parseExpression(): double
+    -parseTerm(): double
+    -parseFactor(): double
+    -parseNumber(): double
+}
+
+CalculatorApp --> CalculatorGUI : starts
+CalculatorGUI --> CalculatorLogic : evaluates
+CalculatorLogic *-- ExpressionParser : uses
+
+@enduml
